@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-50: #FFF4EE;
+    --brand-100: #FFE6D5;
+    --brand-500: #FF7A00;
+    --brand-600: #FF5C00;
+    --brand-700: #EA4A00;
+    --canvas: #E8EBEE;
+    --cardbg: #F4F5F7;
+    --ink: #111827;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply min-h-screen bg-canvas;
+  }
+
+  .app-header {
+    @apply fixed top-0 left-0 right-0 z-50;
+  }
+
+  .app-main {
+    @apply relative;
+  }
+
+  .icon-btn {
+    @apply p-2 rounded-lg transition-colors;
+  }
+
+  .stat-card {
+    @apply rounded-[20px] bg-white border border-gray-200 shadow-soft p-5;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
