@@ -1,0 +1,83 @@
+import { useEffect, useState } from 'react'
+import { db } from '@/db/database'
+import { Card, CardContent } from '@/components/ui/Card'
+import { TableHeader, TableCell, TableRow } from '@/components/ui/Table'
+import { AlertTriangle, Truck } from 'lucide-react'
+import { PageHeader } from '@/layout/PageHeader'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { TableSkeletonRows } from '@/components/ui/Skeleton'
+
+export function LowStock() {
+  const [products, setProducts] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    loadLowStock()
+  }, [])
+
+  async function loadLowStock() {
+    const all = await db.products
+      .where('stock_qty')
+      .belowOrEqual(5)
+      .toArray()
+    setProducts(all.sort((a, b) => (a.stock_qty || 0) - (b.stock_qty || 0)))
+    setLoading(false)
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Low Stock Alerts"
+        description="Products with stock quantity of 5 or less"
+        icon={<AlertTriangle size={20} className="text-amber-600" />}
+      />
+
+      <Card padded>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-gray-50 text-faint">
+                <tr>
+                  <TableHeader className="w-1/3">Product</TableHeader>
+                  <TableHeader className="w-24">Brand</TableHeader>
+                  <TableHeader className="w-24">SKU / Model</TableHeader>
+                  <TableHeader className="w-20 text-center">Stock</TableHeader>
+                  <TableHeader className="w-20 text-right">Value @ Price</TableHeader>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {loading ? (
+                  <TableSkeletonRows rows={5} cols={5} />
+                ) : products.length === 0 ? (
+                  <tr>
+                    <TableCell colSpan={5}>
+                      <EmptyState compact icon={<Truck size={22} />} title="All stocked up" description="No low stock items. All products are well stocked." />
+                    </TableCell>
+                  </tr>
+                ) : (
+                  products.map((p) => (
+                    <TableRow key={p.id}>
+                      <TableCell className="text-sm font-medium text-ink">{p.name}</TableCell>
+                      <TableCell className="text-sm text-ink">{p.brand}</TableCell>
+                      <TableCell className="text-sm text-faint">{p.model || '—'}</TableCell>
+                      <TableCell className="text-center">
+                        <span className="text-sm font-bold text-red-600">{p.stock_qty}</span>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <span className="text-sm font-medium text-ink">
+                          {(p.stock_qty || 0) * p.price > 0
+                            ? '₵' + ((p.stock_qty || 0) * p.price).toLocaleString()
+                            : '₵0'}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

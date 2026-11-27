@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import {
@@ -6,29 +7,57 @@ import {
   CreditCard,
   Users,
   BarChart3,
-  Image,
   Settings,
   LogOut,
   Bell,
   Heart,
   ChevronDown,
+  Folder,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-const NAV_ITEMS = [
-  { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/products', label: 'Products', icon: Package },
-  { path: '/pos', label: 'POS', icon: CreditCard },
-  { path: '/orders', label: 'Orders', icon: CreditCard },
-  { path: '/customers', label: 'Customers', icon: Users },
-  { path: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { path: '/image-audit', label: 'Image Audit', icon: Image },
-  { path: '/settings', label: 'Settings', icon: Settings },
+interface NavItem {
+  path: string
+  label: string
+  icon: LucideIcon
+}
+
+const NAV_ADMIN: NavItem[] = [
+  { path: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { path: 'create-manager', label: 'Create Manager', icon: Users },
+  { path: 'storage-stats', label: 'Storage Stats', icon: Folder },
+]
+
+const NAV_MANAGER: NavItem[] = [
+  { path: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { path: 'products', label: 'Products', icon: Package },
+  { path: 'pos', label: 'POS', icon: CreditCard },
+  { path: 'orders', label: 'Orders', icon: CreditCard },
+  { path: 'customers', label: 'Customers', icon: Users },
+  { path: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { path: 'settings', label: 'Settings', icon: Settings },
+]
+
+const NAV_WORKER: NavItem[] = [
+  { path: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { path: 'pos', label: 'POS', icon: CreditCard },
 ]
 
 export function Navbar() {
-  const { user, logout, isManager } = useAuth()
+  const { user, logout, isAdmin, isManager, isWorker } = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // Determine which nav items to show based on role
+  let navItems: NavItem[] = []
+
+  if (isAdmin) {
+    navItems = NAV_ADMIN
+  } else if (isManager) {
+    navItems = NAV_MANAGER
+  } else if (isWorker) {
+    navItems = NAV_WORKER
+  }
 
   return (
     <>
@@ -46,7 +75,7 @@ export function Navbar() {
           </div>
 
           <nav className="hidden md:flex items-center gap-6">
-            {NAV_ITEMS.filter((item) => isManager || item.path !== '/settings').map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon
               return (
                 <Link
@@ -109,7 +138,7 @@ export function Navbar() {
         </div>
         {mobileMenuOpen && (
           <div className="px-4 py-3 space-y-1 border-t border-gray-100">
-            {NAV_ITEMS.filter((item) => isManager || item.path !== '/settings').map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon
               return (
                 <Link
@@ -141,5 +170,3 @@ export function Navbar() {
     </>
   )
 }
-
-import { useState } from 'react'

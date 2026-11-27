@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-50: #FFF4EE;
+    --brand-100: #FFE6D5;
+    --brand-200: #FFC9A8;
+    --brand-500: #FF7A00;
+    --brand-600: #FF5C00;
+    --brand-700: #EA4A00;
+    --canvas: #E8EBEE;
+    --cardbg: #F4F5F7;
+    --ink: #111827;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+
+    /* Shared UI tokens */
+    --border: #E5E7EB;
+    --ring: rgb(255 92 0 / 0.3);
+    --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.04);
+    --shadow-lift: 0 12px 36px rgb(0 0 0 / 0.08);
+    --radius-card: 20px;
+  }
+
+  ::selection {
+    background: var(--brand-100);
+    color: var(--ink);
+  }
+
+  /* Consistent keyboard focus for anything without its own focus style */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply min-h-screen bg-canvas;
+  }
+
+  .app-header {
+    @apply fixed top-0 left-0 right-0 z-50;
+  }
+
+  .app-main {
+    @apply relative;
+  }
+
+  .icon-btn {
+    @apply p-2 rounded-lg transition-colors;
+  }
+
+  .stat-card {
+    @apply rounded-[20px] bg-white border border-gray-200 shadow-soft p-5;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-ink;
+  }
+
+  .field-hint {
+    @apply text-xs text-faint;
+  }
+
+  .field-error {
+    @apply text-xs font-medium text-red-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

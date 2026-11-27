@@ -8,6 +8,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<boolean>
   logout: () => Promise<void>
   isAuthenticated: boolean
+  isAdmin: boolean
   isManager: boolean
   isWorker: boolean
 }
@@ -80,11 +81,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user])
 
   const isAuthenticated = !!user
+  const isAdmin = user?.role === 'Admin'
   const isManager = user?.role === 'Manager'
   const isWorker = user?.role === 'Worker'
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, isAuthenticated, isManager, isWorker }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, isAuthenticated, isAdmin, isManager, isWorker }}>
       {children}
     </AuthContext.Provider>
   )
